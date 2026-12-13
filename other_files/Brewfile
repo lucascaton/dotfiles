@@ -6,8 +6,6 @@
 # └─────────────────────────────────┘
 
 tap "dokku/repo"
-tap "homebrew/bundle"
-tap "homebrew/services"
 tap "puma/puma"
 
 # ┌──────────┐
