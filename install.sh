@@ -62,7 +62,13 @@ if [[ "$OSTYPE" == "darwin"* ]]; then ~/.dotfiles/other_files/macOS; fi
 
 title "Installing Homebrew packages and applications"
 
-if [[ "$OSTYPE" == "darwin"* ]]; then brew bundle --file=~/.dotfiles/other_files/Brewfile; fi
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  brewfile=~/.dotfiles/other_files/Brewfile
+  # Homebrew refuses to load formulae from third-party taps until they're trusted
+  third_party_taps=$(brew bundle list --taps --file="$brewfile" | grep -v '^homebrew/' || true)
+  [ -n "$third_party_taps" ] && brew trust --taps $third_party_taps
+  brew bundle --file="$brewfile"
+fi
 
 # ------------------------------------------------------------------------------
 
