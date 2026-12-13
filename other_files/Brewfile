@@ -19,7 +19,6 @@ brew "aws-sso-util"
 # brew "awscli"
 brew "ccat"
 brew "colordiff"
-brew "ctags"
 brew "ffmpeg" #, args: %w[with-freetype with-libass]
 brew "fzf"
 brew "ghostscript"

@@ -6,9 +6,6 @@
 Session.vim
 *.sw?
 
-# Ctags
-/tags
-
 # Simplecov
 coverage/
 
