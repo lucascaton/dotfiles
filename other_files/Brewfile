@@ -49,8 +49,6 @@ brew "puma/puma/puma-dev"
 # │ Cask (GUI macOS apps) |
 # └───────────────────────┘
 
-cask_args appdir: "/Applications"
-
 # cask "aws-vault" # https://github.com/99designs/aws-vault
 cask "docker-desktop" # https://www.docker.com/
 cask "iterm2" # https://iterm2.com/
