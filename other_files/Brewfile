@@ -2,7 +2,7 @@
 # Usage: `brew bundle`
 
 # ┌─────────────────────────────────┐
-# │ Taps (Third-Party Repositories) |
+# │ Taps (Third-Party Repositories) │
 # └─────────────────────────────────┘
 
 tap "dokku/repo"
@@ -12,7 +12,7 @@ tap "homebrew/services"
 tap "puma/puma"
 
 # ┌──────────┐
-# │ Packages |
+# │ Packages │
 # └──────────┘
 
 brew "asdf"
@@ -46,7 +46,7 @@ brew "heroku/brew/heroku"
 brew "puma/puma/puma-dev"
 
 # ┌───────────────────────┐
-# │ Cask (GUI macOS apps) |
+# │ Cask (GUI macOS apps) │
 # └───────────────────────┘
 
 # cask "aws-vault" # https://github.com/99designs/aws-vault
