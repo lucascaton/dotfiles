@@ -6,7 +6,6 @@
 # └─────────────────────────────────┘
 
 tap "dokku/repo"
-tap "heroku/brew"
 tap "homebrew/bundle"
 tap "homebrew/services"
 tap "puma/puma"
@@ -42,7 +41,6 @@ brew "ripgrep"
 brew "tree"
 brew "wget"
 brew "dokku/repo/dokku"
-brew "heroku/brew/heroku"
 brew "puma/puma/puma-dev"
 
 # ┌───────────────────────┐
