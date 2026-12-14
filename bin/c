@@ -7,6 +7,6 @@ case "$OSTYPE" in
   ;;
 
   darwin*) # macOS
-    /bin/cat -n "$@" | ccat; # Colorizing `cat` (https://github.com/jingweno/ccat)
+    bat --style=numbers --paging=never "$@" # https://github.com/sharkdp/bat
   ;;
 esac
