@@ -1759,7 +1759,7 @@
 			<key>Width Percentage</key>
 			<integer>-1</integer>
 			<key>Window Type</key>
-			<integer>15</integer>
+			<integer>0</integer>
 			<key>Working Directory</key>
 			<string>/Users/lucascaton</string>
 		</dict>
