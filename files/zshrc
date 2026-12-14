@@ -119,6 +119,9 @@ if [ -d $HOME/.dotfiles/bin ]; then
   export PATH=$HOME/.dotfiles/bin:$PATH
 fi
 
+# Nested shells re-run this file on top of an inherited PATH; keep after the last PATH change
+typeset -U path
+
 ############################################ Aliases #############################################
 
 # Git
