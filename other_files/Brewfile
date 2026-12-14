@@ -14,7 +14,6 @@ tap "puma/puma"
 
 brew "asdf"
 brew "aws-sso-util"
-# brew "awscli"
 brew "ccat"
 brew "colordiff"
 brew "ffmpeg" #, args: %w[with-freetype with-libass]
@@ -47,8 +46,6 @@ cask "docker-desktop" # https://www.docker.com/
 cask "iterm2" # https://iterm2.com/
 # cask "postico@1" # https://eggerapps.at/postico/v1.php
 cask "rectangle" # https://rectangleapp.com/
-# cask "sequel-pro" # https://www.sequelpro.com/
-# cask "spotmenu" # https://kmikiy.github.io/SpotMenu/
 cask "qlmarkdown"
 cask "vlc"
 
@@ -63,8 +60,6 @@ mas "DaisyDisk", id: 411643860
 # mas "Droplr", id: 498672703
 # mas "Gemini 2", id: 1090488118 # The duplicate finder app, not Google's
 mas "Keynote", id: 409183694
-# mas "Microsoft Excel", id: 462058435
-# mas "PhotoMill", id: 778590574
 mas "Pixelmator Pro", id: 1289583905
 mas "Skitch", id: 425955336
 # mas "Slack", id: 803453959
