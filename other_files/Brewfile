@@ -27,7 +27,6 @@ brew "imagemagick"
 brew "openssl"
 brew "macvim"
 brew "mas"
-# brew "postgresql", restart_service: true, link: true
 brew "python"
 brew "redis", restart_service: true
 brew "rsync"
