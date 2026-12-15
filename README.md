@@ -45,6 +45,7 @@ in `files/agents/.skill-lock.json`. Their files are gitignored.
 The installer will:
 
 - Symlink each file in `files/` to `~/.<filename>` (backs up existing files as `~/.<filename>.bkp`)
+- Link each skill in `files/agents/skills/` into `~/.claude/skills/` so Claude Code loads it
 - Install ZSH plugins
 - Run macOS defaults configuration (interactive, with confirmation prompt)
 - Install Homebrew packages from `other_files/Brewfile`

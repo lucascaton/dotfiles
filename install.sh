@@ -38,6 +38,28 @@ done
 
 # ------------------------------------------------------------------------------
 
+title "Linking agent skills into Claude Code"
+
+# Claude Code loads skills from ~/.claude/skills, not from ~/.agents/skills
+mkdir -p ~/.claude/skills
+for skill in ~/.dotfiles/files/agents/skills/*/; do
+  [ -d "$skill" ] || continue
+  name=$(basename "$skill")
+  echo -ne "~/.claude/skills/$name ${GRAY}"
+
+  if [ -e ~/.claude/skills/"$name" ] || [ -L ~/.claude/skills/"$name" ]; then
+    echo -ne "already exists ${RED}✕${ORIGINAL_COLOR}"
+  else
+    # Relative target, matching the links the skills CLI creates
+    ln -s "../../.agents/skills/$name" ~/.claude/skills/"$name"
+    echo -ne "symlink has been created ${GREEN}✓${ORIGINAL_COLOR}"
+  fi
+
+  echo -e "${ORIGINAL_COLOR}"
+done
+
+# ------------------------------------------------------------------------------
+
 title "Installing ZSH plugins"
 
 ZSH_PLUGINS=(
