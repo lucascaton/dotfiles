@@ -1,4 +1,5 @@
-/files/agents/skills
+/files/agents/skills/*
+!/files/agents/skills/local-kanban/
 /other_files/vscode/globalStorage|storage.json
 /other_files/vscode/globalStorage|vscode.json-language-features|json-schema-cache*
 /other_files/vscode/History|*
