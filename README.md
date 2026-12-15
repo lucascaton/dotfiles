@@ -28,6 +28,14 @@ Settings and snippets for my editors of choice:
 Third-party skills are installed with the [`skills` CLI](https://www.skills.sh), which records them
 in `files/agents/.skill-lock.json`. Their files are gitignored.
 
+## Antigravity CLI
+
+To enable the custom status line ([`bin/agy-statusline`](bin/agy-statusline)), run inside `agy`:
+
+```text
+/statusline ~/.dotfiles/bin/agy-statusline
+```
+
 ## Repo structure
 
 | Directory      | Description                                                                                                                                                                                          |

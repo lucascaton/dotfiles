@@ -1,0 +1,56 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+
+RESET  = "\e[0m"
+BOLD   = "\e[1m"
+DIM    = "\e[2m"
+CYAN   = "\e[36m"
+GREEN  = "\e[32m"
+YELLOW = "\e[33m"
+RED    = "\e[31m"
+
+def paint(text, *codes)
+  "#{codes.join}#{text}#{RESET}"
+end
+
+def format_remaining(data, key)
+  frac = data.dig("quota", key, "remaining_fraction")
+  return paint("N/A", DIM) unless frac
+
+  pct = (frac.to_f * 100).round
+  color = pct <= 20 ? RED : pct <= 50 ? YELLOW : GREEN
+  paint("#{pct}%", BOLD, color)
+end
+
+data = begin
+  JSON.parse($stdin.read)
+rescue JSON::ParserError
+  {}
+end
+data = {} unless data.is_a?(Hash)
+
+model = data.dig("model", "display_name") || data.dig("model", "id") || "Unknown"
+
+ctx_raw = data.dig("context_window", "used_percentage")
+ctx_str =
+  if ctx_raw
+    ctx_pct = ctx_raw.to_f.round
+    ctx_color = ctx_pct >= 80 ? RED : ctx_pct >= 50 ? YELLOW : GREEN
+    paint("#{ctx_pct}%", BOLD, ctx_color)
+  else
+    paint("0%", DIM)
+  end
+
+five_h = format_remaining(data, "gemini-5h")
+weekly = format_remaining(data, "gemini-weekly")
+
+sep = paint(" | ", DIM)
+dot = paint(" · ", DIM)
+
+puts [
+  paint(model, BOLD, CYAN),
+  "#{paint('Context used:', DIM)} #{ctx_str}",
+  "#{paint('Quota:', DIM)} #{paint('5h', DIM)} #{five_h}#{dot}#{paint('Weekly', DIM)} #{weekly}"
+].join(sep)
