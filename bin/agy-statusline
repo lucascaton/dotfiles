@@ -43,8 +43,12 @@ ctx_str =
     paint("0%", DIM)
   end
 
-five_h = format_remaining(data, "gemini-5h")
-weekly = format_remaining(data, "gemini-weekly")
+# Quota pools: Gemini models use "gemini-*"; third-party models (Claude, GPT...) use "3p-*"
+model_name = "#{data.dig('model', 'id')} #{data.dig('model', 'display_name')}"
+pool = model_name.match?(/gemini/i) ? "gemini" : "3p"
+
+five_h = format_remaining(data, "#{pool}-5h")
+weekly = format_remaining(data, "#{pool}-weekly")
 
 sep = paint(" | ", DIM)
 dot = paint(" · ", DIM)
