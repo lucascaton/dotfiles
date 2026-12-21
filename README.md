@@ -24,6 +24,9 @@ Settings and snippets for my editors of choice:
 - [`local-kanban`](files/agents/skills/local-kanban/SKILL.md): plans work as a local kanban board of
   numbered, standalone `_tasks/NNN.md` tasks, each a thin end-to-end slice implemented in a fresh
   agent session.
+- [`promo-video-script`](files/agents/skills/promo-video-script/SKILL.md): analyzes an application's
+  codebase, git history, and tests to produce a grounded promotional video voiceover script, visual
+  sequence, and app screenshots.
 
 Third-party skills are installed with the [`skills` CLI](https://www.skills.sh), which records them
 in `files/agents/.skill-lock.json`. Their files are gitignored.
