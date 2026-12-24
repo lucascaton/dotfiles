@@ -46,7 +46,6 @@ cask "docker-desktop" # https://www.docker.com/
 cask "iterm2" # https://iterm2.com/
 # cask "postico@1" # https://eggerapps.at/postico/v1.php
 cask "rectangle" # https://rectangleapp.com/
-cask "qlmarkdown"
 cask "vlc"
 
 # ┌───────────────┐
