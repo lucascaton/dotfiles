@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "tmpdir"
 
 RESET  = "\e[0m"
 BOLD   = "\e[1m"
@@ -10,6 +11,9 @@ CYAN   = "\e[36m"
 GREEN  = "\e[32m"
 YELLOW = "\e[33m"
 RED    = "\e[31m"
+
+ACTIVE_STATES   = %w[working tool_use reviewing].freeze
+TERMINAL_STATES = %w[idle error].freeze
 
 def paint(text, *codes)
   "#{codes.join}#{text}#{RESET}"
@@ -22,6 +26,78 @@ def format_remaining(data, key)
   pct = (frac.to_f * 100).round
   color = pct <= 20 ? RED : pct <= 50 ? YELLOW : GREEN
   paint("#{pct}%", BOLD, color)
+end
+
+def format_duration(seconds)
+  total = [seconds.to_f, 0.0].max
+  return format("%.1fs", total) if total < 59.95
+
+  rounded = total.round
+  if rounded < 3600
+    mins, secs = rounded.divmod(60)
+    secs.zero? ? "#{mins}m" : "#{mins}m #{secs}s"
+  else
+    hours, rem = rounded.divmod(3600)
+    mins = rem / 60
+    mins.zero? ? "#{hours}h" : "#{hours}h #{mins}m"
+  end
+end
+
+def state_file_path(data)
+  conv_id = data["conversation_id"].to_s
+  conv_id = data["session_id"].to_s if conv_id.empty?
+  return nil if conv_id.empty?
+
+  safe_id = conv_id.gsub(/[^a-zA-Z0-9_-]/, "_")
+  File.join(Dir.tmpdir, "agy-statusline-#{safe_id}.json")
+end
+
+def load_state(path)
+  return {} unless path && File.exist?(path)
+
+  parsed = JSON.parse(File.read(path))
+  parsed.is_a?(Hash) ? parsed : {}
+rescue StandardError
+  {}
+end
+
+def save_state(path, state)
+  return unless path
+
+  tmp = "#{path}.#{Process.pid}.tmp"
+  File.write(tmp, JSON.generate(state))
+  File.rename(tmp, path)
+rescue StandardError
+  nil
+end
+
+def turn_timing_segment(data)
+  path = state_file_path(data)
+  return nil unless path
+
+  agent_state = data["agent_state"].to_s
+  state = load_state(path)
+  now = Time.now.to_f
+
+  if ACTIVE_STATES.include?(agent_state)
+    unless state["started_at"]
+      state["started_at"] = now
+      save_state(path, state)
+    end
+    elapsed = now - state["started_at"].to_f
+    "#{paint('Turn:', DIM)} #{paint(format_duration(elapsed), BOLD, YELLOW)}"
+  elsif TERMINAL_STATES.include?(agent_state)
+    if state["started_at"]
+      state["last_duration"] = [now - state["started_at"].to_f, 0.0].max
+      state.delete("started_at")
+      save_state(path, state)
+    end
+    return nil unless state["last_duration"]
+
+    "#{paint('Last:', DIM)} #{paint(format_duration(state['last_duration']), BOLD)}"
+  elsif state["last_duration"]
+    "#{paint('Last:', DIM)} #{paint(format_duration(state['last_duration']), BOLD)}"
+  end
 end
 
 data = begin
@@ -56,5 +132,6 @@ dot = paint(" · ", DIM)
 puts [
   paint(model, BOLD, CYAN),
   "#{paint('Context used:', DIM)} #{ctx_str}",
-  "#{paint('Quota:', DIM)} #{paint('5h', DIM)} #{five_h}#{dot}#{paint('Weekly', DIM)} #{weekly}"
-].join(sep)
+  "#{paint('Quota:', DIM)} #{paint('5h', DIM)} #{five_h}#{dot}#{paint('Weekly', DIM)} #{weekly}",
+  turn_timing_segment(data)
+].compact.join(sep)
