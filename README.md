@@ -17,9 +17,12 @@ Settings and snippets for my editors of choice:
 - [VS Code](https://github.com/lucascaton/dotfiles/tree/main/other_files/vscode)
 - [Vim](https://github.com/lucascaton/vimfiles)
 
-## Agent skills
+## Agent skills & instructions
 
-`files/agents/` is symlinked to `~/.agents` and holds my agent skills:
+`files/agents/` is symlinked to `~/.agents` and holds my global agent instructions
+([`AGENTS.md`](files/agents/AGENTS.md), symlinked to `~/.gemini/AGENTS.md` and
+`~/.codex/AGENTS.md` by `install.sh`; manually imported in `~/.claude/CLAUDE.md` via
+`@~/.agents/AGENTS.md`) and agent skills:
 
 - [`local-kanban`](files/agents/skills/local-kanban/SKILL.md): plans work as a local kanban board of
   numbered, standalone `_tasks/NNN.md` tasks, each a thin end-to-end slice implemented in a fresh
@@ -44,7 +47,7 @@ To enable the custom status line ([`bin/agy-statusline`](bin/agy-statusline)), r
 | Directory      | Description                                                                                                                                                                                          |
 | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bin/`         | Custom CLI scripts added to `$PATH`                                                                                                                                                                  |
-| `files/`       | Dotfiles symlinked to `~/.<name>`. Key files: `zshrc` (shell config with aliases), `gitconfig`, `p10k.zsh`, `tool-versions` ([asdf](https://asdf-vm.com/) version manager), `agents/` (agent skills) |
+| `files/`       | Dotfiles symlinked to `~/.<name>`. Key files: `zshrc` (shell config with aliases), `gitconfig`, `p10k.zsh`, `tool-versions` ([asdf](https://asdf-vm.com/) version manager), `agents/` (global `AGENTS.md` and agent skills) |
 | `other_files/` | macOS defaults script, Brewfile, iTerm2 themes, VS Code snippets, highlight theme                                                                                                                    |
 
 ## How to install
@@ -56,6 +59,7 @@ To enable the custom status line ([`bin/agy-statusline`](bin/agy-statusline)), r
 The installer will:
 
 - Symlink each file in `files/` to `~/.<filename>` (backs up existing files as `~/.<filename>.bkp`)
+- Link `files/agents/AGENTS.md` to `~/.gemini/AGENTS.md` and `~/.codex/AGENTS.md`
 - Link each skill in `files/agents/skills/` into `~/.claude/skills/` so Claude Code loads it
 - Install ZSH plugins
 - Run macOS defaults configuration (interactive, with confirmation prompt)

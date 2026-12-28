@@ -38,6 +38,29 @@ done
 
 # ------------------------------------------------------------------------------
 
+title "Linking global AGENTS.md"
+
+for dir in .gemini .codex; do
+  mkdir -p ~/"$dir"
+  target=~/"$dir/AGENTS.md"
+  echo -ne "~/$dir/AGENTS.md ${GRAY}"
+
+  if [ "$(readlink "$target" 2>/dev/null)" = "../.agents/AGENTS.md" ]; then
+    echo -ne "is already linked ${GREEN}✓${ORIGINAL_COLOR}"
+  else
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      mv "$target" "$target.bkp"
+      echo -ne "has been moved to ~/$dir/AGENTS.md.bkp and "
+    fi
+    ln -s "../.agents/AGENTS.md" "$target"
+    echo -ne "symlink has been created ${GREEN}✓${ORIGINAL_COLOR}"
+  fi
+
+  echo -e "${ORIGINAL_COLOR}"
+done
+
+# ------------------------------------------------------------------------------
+
 title "Linking agent skills into Claude Code"
 
 # Claude Code loads skills from ~/.claude/skills, not from ~/.agents/skills
