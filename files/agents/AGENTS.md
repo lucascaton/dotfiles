@@ -19,7 +19,12 @@ Default to adding a new commit, not amending the previous one.
 
 ## Grilling
 
-When running the `grilling` skill, ask one question at a time instead of the whole frontier at once.
+When running the `grilling` skill:
+
+- Ask one question at a time instead of the whole frontier at once.
+- Present choices as labelled alternatives (`A`, `B`, `C`, …), each on its own line.
+- Close with a separate `Recommendation:` line below the alternatives, naming your pick and a
+  one-sentence rationale.
 
 ## Approvals
 
