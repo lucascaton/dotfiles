@@ -5,35 +5,41 @@ set -euo pipefail
 ORIGINAL_COLOR="\033[1;0m"
 GREEN="\033[0;32m"
 GRAY="\033[2m"
-RED="\033[31m"
 
 title() {
   echo -e "\n${GREEN}${1}...${ORIGINAL_COLOR}\n"
+}
+
+create_symlink() {
+  local source="$1"
+  local target="$2"
+  local label="${target/#"$HOME"/~}"
+
+  echo -ne "${label} ${GRAY}"
+
+  if [ "$(readlink "$target" 2>/dev/null)" = "$source" ]; then
+    echo -ne "is already linked ${GREEN}✓${ORIGINAL_COLOR}"
+  else
+    local message="symlink has been created"
+    if [ -e "$target" ] || [ -L "$target" ]; then
+      mv "$target" "$target.bkp"
+      message="has been moved to ${label}.bkp and a new symlink has been created"
+    fi
+    ln -s "$source" "$target"
+    echo -ne "${message} ${GREEN}✓${ORIGINAL_COLOR}"
+  fi
+
+  echo -e "${ORIGINAL_COLOR}"
 }
 
 # ------------------------------------------------------------------------------
 
 title "Creating backup & creating symlinks to new dotfiles"
 
-cd ~/.dotfiles/files
-for file in *; do
-  [ "$file" = "~" ] && continue
-  echo -ne "~/.$file ${GRAY}"
-
-  if [ -s ~/.$file ]; then
-    if ! diff -q ~/.$file ~/.dotfiles/files/$file &>/dev/null; then
-      mv ~/.$file ~/.$file.bkp
-      ln -s ~/.dotfiles/files/$file ~/.$file
-      echo -ne "has been moved to ~/.$file.bkp and a new symlink has been created ${GREEN}✓${ORIGINAL_COLOR}\n"
-    else
-      echo -ne "is identical ${RED}✕${ORIGINAL_COLOR}"
-    fi
-  else # File doesn't exist, let's create it:
-    ln -s ~/.dotfiles/files/$file ~/.$file
-    echo -ne "symlink has been created ${GREEN}✓${ORIGINAL_COLOR}"
-  fi
-
-  echo -e "${ORIGINAL_COLOR}"
+for file in ~/.dotfiles/files/*; do
+  name=$(basename "$file")
+  [ "$name" = "~" ] && continue
+  create_symlink "$file" ~/."$name"
 done
 
 # ------------------------------------------------------------------------------
@@ -42,21 +48,7 @@ title "Linking global AGENTS.md"
 
 for dir in .gemini .codex; do
   mkdir -p ~/"$dir"
-  target=~/"$dir/AGENTS.md"
-  echo -ne "~/$dir/AGENTS.md ${GRAY}"
-
-  if [ "$(readlink "$target" 2>/dev/null)" = "../.agents/AGENTS.md" ]; then
-    echo -ne "is already linked ${GREEN}✓${ORIGINAL_COLOR}"
-  else
-    if [ -e "$target" ] || [ -L "$target" ]; then
-      mv "$target" "$target.bkp"
-      echo -ne "has been moved to ~/$dir/AGENTS.md.bkp and "
-    fi
-    ln -s "../.agents/AGENTS.md" "$target"
-    echo -ne "symlink has been created ${GREEN}✓${ORIGINAL_COLOR}"
-  fi
-
-  echo -e "${ORIGINAL_COLOR}"
+  create_symlink "../.agents/AGENTS.md" ~/"$dir/AGENTS.md"
 done
 
 # ------------------------------------------------------------------------------
@@ -68,17 +60,8 @@ mkdir -p ~/.claude/skills
 for skill in ~/.dotfiles/files/agents/skills/*/; do
   [ -d "$skill" ] || continue
   name=$(basename "$skill")
-  echo -ne "~/.claude/skills/$name ${GRAY}"
-
-  if [ -e ~/.claude/skills/"$name" ] || [ -L ~/.claude/skills/"$name" ]; then
-    echo -ne "already exists ${RED}✕${ORIGINAL_COLOR}"
-  else
-    # Relative target, matching the links the skills CLI creates
-    ln -s "../../.agents/skills/$name" ~/.claude/skills/"$name"
-    echo -ne "symlink has been created ${GREEN}✓${ORIGINAL_COLOR}"
-  fi
-
-  echo -e "${ORIGINAL_COLOR}"
+  # Relative target, matching the links the skills CLI creates
+  create_symlink "../../.agents/skills/$name" ~/.claude/skills/"$name"
 done
 
 # ------------------------------------------------------------------------------
