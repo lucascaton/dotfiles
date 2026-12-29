@@ -11,6 +11,8 @@ comments when they help readers or tools understand an API, invariant, or expect
 
 ## Git commits
 
+After completing a code change, suggest a git commit message if you leave it uncommitted.
+
 Do not use Conventional Commits prefixes (`feat:`, `fix:`, `chore:`, etc.) when suggesting or
 creating commits, unless the repository explicitly requires them (e.g. via commit hooks or its own
 guidelines).
