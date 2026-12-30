@@ -76,14 +76,14 @@
       "updatedAt": "2026-12-28T23:21:20.001Z"
     },
     "diagram-design": {
-      "commit": "917cb1c9ad547d7a30fa8be2cfbc2e94ec5c49cb",
+      "commit": "30ae692e501cc8f130f922e06397c54381bb4ccc",
       "installedAt": "2026-11-19T05:21:09.638Z",
-      "skillFolderHash": "f231ab0d76ce51704a9695b2935cccc5deb75f4d",
+      "skillFolderHash": "fd19156eaa586764b172d5e37f786b130a84d134",
       "skillPath": "skills/diagram-design/SKILL.md",
       "source": "cathrynlavery/diagram-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "updatedAt": "2026-12-28T23:21:43.962Z"
+      "updatedAt": "2026-12-30T05:41:32.526Z"
     },
     "domain-modeling": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
@@ -108,14 +108,14 @@
       "updatedAt": "2026-12-28T23:21:37.020Z"
     },
     "find-skills": {
-      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "commit": "d39719a60cc463f507bec94c362b15b2bdd08a4e",
       "installedAt": "2026-03-24T07:44:39.841Z",
-      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillFolderHash": "63e2824d113ce6d6a6a0786200260a30d23aada8",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-12-28T23:21:36.998Z"
+      "updatedAt": "2026-12-30T05:41:34.894Z"
     },
     "grill-me": {
       "installedAt": "2026-03-24T07:44:24.732Z",
@@ -206,12 +206,13 @@
     "rails-upgrade": {
       "commit": "8f8e7cf792d9f9c0d03a9e59f92318e1ce387979",
       "installedAt": "2026-08-18T23:28:03.093Z",
+      "pluginName": "rails-upgrade",
       "skillFolderHash": "6d028b5d20c1610b5440be13cf83acd10b09ceb8",
       "skillPath": "rails-upgrade/SKILL.md",
       "source": "ombulabs/claude-code_rails-upgrade-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ombulabs/claude-code_rails-upgrade-skill.git",
-      "updatedAt": "2026-12-28T23:21:39.120Z"
+      "updatedAt": "2026-12-30T05:41:24.424Z"
     },
     "research": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
