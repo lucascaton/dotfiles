@@ -11,14 +11,18 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
     "zed",
-    "claude-code"
+    "zencoder",
+    "claude-code",
+    "antigravity"
   ],
+  "lastSelectedScope": "global",
   "skills": {
     "ask-matt": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
