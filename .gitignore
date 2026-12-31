@@ -1,4 +1,5 @@
 /files/agents/skills/*
+!/files/agents/skills/ios-wireframe/
 !/files/agents/skills/local-kanban/
 !/files/agents/skills/promo-video-script/
 /other_files/vscode/globalStorage|storage.json
