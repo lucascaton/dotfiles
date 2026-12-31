@@ -201,7 +201,6 @@ if [ "${OSTYPE//[0-9.]/}" == "darwin" ]; then
   m() { mvim -p ${1-.} }
 fi
 
-alias sshkey='cat $HOME/.ssh/id_rsa.pub | pbcopy && echo "Your public SSH Key has been copied to the clipboard"'
 alias bne='curl wttr.in/brisbane'
 
 alias myip="ipconfig getifaddr $(route -n get default|awk '/interface/ { print $2 }')"

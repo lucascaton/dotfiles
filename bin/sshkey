@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+
+# Copy the default public SSH key (or a given path) to the clipboard
+# Usage: `sshkey [path/to/key.pub]`
+
+if [ "$#" -gt 1 ]; then
+  echo "Usage: $(basename "$0") [path/to/key.pub]" >&2
+  exit 1
+fi
+
+key="${1:-}"
+if [ -z "$key" ]; then
+  for candidate in "$HOME/.ssh/id_ed25519.pub" "$HOME/.ssh/id_ecdsa.pub" "$HOME/.ssh/id_rsa.pub"; do
+    if [ -f "$candidate" ]; then
+      key="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$key" ] || [ ! -f "$key" ]; then
+  echo "Public SSH key not found${key:+: $key}" >&2
+  exit 1
+fi
+
+if command -v pbcopy >/dev/null 2>&1; then
+  pbcopy < "$key"
+elif command -v wl-copy >/dev/null 2>&1; then
+  wl-copy < "$key"
+elif command -v xclip >/dev/null 2>&1; then
+  xclip -selection clipboard < "$key"
+elif command -v xsel >/dev/null 2>&1; then
+  xsel --clipboard --input < "$key"
+else
+  echo "No clipboard tool found (pbcopy, wl-copy, xclip, or xsel)" >&2
+  exit 1
+fi
+
+echo "Copied ${key/#"$HOME"/~} to the clipboard"
