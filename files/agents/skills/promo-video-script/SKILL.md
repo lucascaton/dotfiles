@@ -18,7 +18,7 @@ Complete all areas below before drafting the narrative or script. On large codeb
 - **Codebase and docs:** Explore the architecture, core concepts, workflows, business logic, configuration, and available docs (`README`, ADRs, glossaries, design docs). Separate user-facing capabilities from internal technical plumbing.
 - **Git history:** Inspect `git log` and key commits or diffs to see how the product evolved, why major architectural or product decisions were made, and what problems features were originally built to solve.
 - **User experience:** Map the user-facing surfaces (pages, screens, routes, navigation entries, or CLI flows) and trace the primary end-to-end user journeys and how features connect.
-- **Automated tests:** Read end-to-end, integration, and key unit tests. Use test descriptions and assertions to verify real supported behaviour, edge cases, and high-value user scenarios.
+- **Automated tests:** Read end-to-end, integration, and key unit tests. Use test descriptions and assertions to verify real supported behavior, edge cases, and high-value user scenarios.
 
 Done when you have a verified inventory of the problem solved and target audience, the user-facing screens and journeys backed by code or tests, and the product's differentiators and evolution, with any unresolved gaps noted explicitly rather than assumed.
 

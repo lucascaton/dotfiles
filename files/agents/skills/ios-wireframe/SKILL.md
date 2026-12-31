@@ -8,7 +8,7 @@ description: Wireframe an iOS and iPadOS app from planning docs: multi-option fl
 Turn planning documents and requirements into a validated iOS and iPadOS wireframe, with an optional
 SwiftUI handover in Xcode.
 
-Stages 1 and 2 focus on **wireframing**: optimise for UX, information architecture, layout
+Stages 1 and 2 focus on **wireframing**: optimize for UX, information architecture, layout
 positioning, feature placement, copy, and usability. Across all stages, follow Apple's current
 [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) (HIG)
 for the latest iOS and iPadOS versions, preferring Xcode MCP's `DocumentationSearch` when connected
@@ -61,7 +61,7 @@ navigation options** for the user to choose from:
 in every option (or is explicitly listed as out of scope or open), at least 3 distinct options
 follow current Apple HIG across all confirmed devices, and `01-flow-map.md` is saved.
 
-**Gate 1:** Summarise the options, key trade-offs, recommendation, and open questions. Wait for the
+**Gate 1:** Summarize the options, key trade-offs, recommendation, and open questions. Wait for the
 user to resolve gaps and pick one option (or a hybrid) before starting Stage 2. Once chosen, record
 the selected baseline in `01-flow-map.md` (for a hybrid, write the merged navigation graph and
 requirement coverage table first) and expand a **detailed screen inventory** covering every screen
@@ -74,7 +74,7 @@ every screen ID in the selected baseline has an inventory entry.
 Read [`HTML-WIREFRAME.md`](HTML-WIREFRAME.md) before writing any HTML, including its scoped
 `impeccable` workflow when that skill is available.
 
-Build a self-contained, clickable, greyscale lo-fi wireframe at
+Build a self-contained, clickable, grayscale lo-fi wireframe at
 `<wireframe folder>/02-wireframe.html` implementing every approved screen, transition, modal, and
 key state from the selected baseline in `01-flow-map.md`, with a live device switcher covering the
 confirmed devices and orientations.
@@ -85,7 +85,7 @@ sanity check in [`HTML-WIREFRAME.md`](HTML-WIREFRAME.md).
 
 **Gate 2:** Tell the user how to open `<wireframe folder>/02-wireframe.html`, list the core flows to
 click through, and iterate on their feedback until they explicitly sign off on the UX. Keep
-`01-flow-map.md` synchronised whenever iterations add, remove, or rename screens.
+`01-flow-map.md` synchronized whenever iterations add, remove, or rename screens.
 
 ## Stage 3: SwiftUI handover in Xcode (optional)
 

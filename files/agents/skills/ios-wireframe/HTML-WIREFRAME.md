@@ -11,7 +11,7 @@ directly in any browser with zero build step and zero network requests.
 ## Scoped `impeccable` workflow
 
 If the [`impeccable`](https://github.com/pbakaus/impeccable) skill is available, use it in
-**Operate mode** with the brief pinned to **greyscale lo-fi Apple HIG wireframing** so
+**Operate mode** with the brief pinned to **grayscale lo-fi Apple HIG wireframing** so
 `impeccable`'s "The brief wins" rule preserves the neutral palette and Apple system font stack
 below, bypassing `init`, visual-world picking, `DESIGN.md`, and branding steps.
 
@@ -25,10 +25,10 @@ Limit `impeccable` to its UX and native-structure playbooks during construction 
 
 ## Lo-fi wireframe aesthetic
 
-Optimise every screen for UX (hierarchy, element positioning, feature placement, copy, and
+Optimize every screen for UX (hierarchy, element positioning, feature placement, copy, and
 usability):
 
-- **Palette**: neutral greyscale surfaces, crisp dark-grey/black text, subtle hairline dividers, and
+- **Palette**: neutral grayscale surfaces, crisp dark-gray/black text, subtle hairline dividers, and
   at most one muted tint to mark active selection or interactive controls.
 - **Typography and icons**: use Apple's system font stack
   (`-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif`) and clean
@@ -71,7 +71,7 @@ idioms. Examples of platform-idiomatic patterns include:
     sidebar toggle.
   - Multi-column master-detail layouts where selecting a list item updates the adjacent detail pane
     in place.
-  - Centred modal form sheets, anchored popovers for menus and pickers, and optional trailing
+  - Centered modal form sheets, anchored popovers for menus and pickers, and optional trailing
     inspectors for metadata or properties.
 
 ## Interactivity and state
@@ -80,7 +80,7 @@ idioms. Examples of platform-idiomatic patterns include:
   status, searching/filtering, switching tabs, pushing detail views, and opening/dismissing sheets,
   popovers, alerts, and destructive confirmations).
 - Route any secondary or out-of-scope control to a subtle wireframe toast explaining its intended
-  behaviour so every tap gives clear feedback.
+  behavior so every tap gives clear feedback.
 - Include realistic Apple status bar chrome (time, indicators, home indicator) sized appropriately
   to the chosen device.
 
