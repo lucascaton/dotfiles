@@ -223,11 +223,5 @@ esac
 
 ############################################## PS1 ###############################################
 
-precmd() {
-  export PROMPT='%{$fg_no_bold[green]%}%1~ $(git_prompt_info)%{$reset_color%}» '
-  export RPROMPT=''
-  return;
-}
-
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh
 [[ ! -f $HOME/.p10k.zsh ]] || source $HOME/.p10k.zsh
