@@ -31,10 +31,10 @@ source $ZSH/oh-my-zsh.sh
 # More info: https://github.com/thoughtbot/dotfiles/pull/194/files
 unsetopt nomatch
 
-# macOS Sierra has removed the ability to remember your SSH keys across reboot in order to conform
-# to mainstream OpenSSH behavior. More info: http://superuser.com/q/1127067/667812
-# The following line solves this problem
-ssh-add -A &> /dev/null
+# Load SSH keys whose passphrases are stored in the macOS Keychain
+if [[ "$OSTYPE" == darwin* ]]; then
+  ssh-add --apple-load-keychain &> /dev/null
+fi
 
 # Defang naughty commands; the entire history entry is in $1
 # http://unix.stackexchange.com/a/312539
