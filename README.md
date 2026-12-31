@@ -67,7 +67,7 @@ The installer will:
 
 ## Considerations
 
-- The macOS defaults script (`other_files/macos`) is idempotent: it checks current values, shows a
+- The macOS defaults script (`other_files/macOS`) is idempotent: it checks current values, shows a
   summary, and asks for confirmation before applying changes
 - Additional personal (private) configs are sourced from `~/projects/.personal_configs/` if the
   directory exists
