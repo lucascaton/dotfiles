@@ -15,8 +15,8 @@
   gpgsign = true
   sign = true
 
-  # Defining a `template` is cool and works well when committing stuff via terminal,
-  # but Fork app include comments in the commit message :(
+  # Defining a `template` works well when committing via terminal,
+  # but the Fork app includes comments in the commit message
   # template = ~/projects/.personal_configs/.gitmessage
 
 [core]
@@ -65,7 +65,7 @@
 
 [push]
   default = simple
-  autoSetupRemote = true # This isn't need if `default = current`
+  autoSetupRemote = true # This isn't needed if `default = current`
   followTags = true
 
 [rebase]
