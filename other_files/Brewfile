@@ -52,7 +52,7 @@ cask "vlc"
 # │ Mac App Store │
 # └───────────────┘
 
-mas "Amphetamine", id: 937984704
+mas "Amphetamine", id: 937984704 # keep-awake utility
 mas "MeetingBar", id: 1532419400 # https://github.com/leits/MeetingBar
 # mas "Claquette", id: 587748131
 mas "DaisyDisk", id: 411643860
