@@ -22,14 +22,8 @@ Settings and snippets for my editors of choice:
 `files/agents/` is symlinked to `~/.agents` and holds my global agent instructions
 ([`AGENTS.md`](files/agents/AGENTS.md), symlinked to `~/.gemini/AGENTS.md` and
 `~/.codex/AGENTS.md` by `install.sh`; manually imported in `~/.claude/CLAUDE.md` via
-`@~/.agents/AGENTS.md`) and agent skills:
-
-- [`local-kanban`](files/agents/skills/local-kanban/SKILL.md): plans work as a local kanban board of
-  numbered, standalone `_tasks/NNN.md` tasks, each a thin end-to-end slice implemented in a fresh
-  agent session.
-- [`promo-video-script`](files/agents/skills/promo-video-script/SKILL.md): analyzes an application's
-  codebase, git history, and tests to produce a grounded promotional video voiceover script, visual
-  sequence, and app screenshots.
+`@~/.agents/AGENTS.md`) and my
+[custom agent skills](https://github.com/lucascaton/dotfiles/tree/main/files/agents/skills).
 
 Third-party skills are installed with the [`skills` CLI](https://www.skills.sh), which records them
 in `files/agents/.skill-lock.json`. Their files are gitignored.
