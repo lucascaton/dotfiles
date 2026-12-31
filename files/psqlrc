@@ -1,4 +1,4 @@
--- http://www.postgresql.org/docs/9.3/static/app-psql.html
+-- https://www.postgresql.org/docs/current/app-psql.html
 
 \set PROMPT1 '%[%033[1m%]%M %n@%/%R%[%033[0m%]%# '
 \set PROMPT2 ''
