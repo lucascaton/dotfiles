@@ -1,6 +1,24 @@
 #!/bin/bash
 set -euo pipefail
 
-# Kill process running on a particular port, eg.: kill-port 3000
+# Kill processes running on a particular port
+# Usage: `kill-port <number>`, eg.: `kill-port 3000`
 
-kill -9 "$(lsof -i:$1 -t)"
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $(basename "$0") <port>" >&2
+  exit 1
+fi
+
+pids=()
+while IFS= read -r pid; do
+  if [ -n "$pid" ]; then
+    pids+=("$pid")
+  fi
+done < <(lsof -ti:"$1" || true)
+
+if [ "${#pids[@]}" -eq 0 ]; then
+  echo "No process found on port $1" >&2
+  exit 1
+fi
+
+kill -9 "${pids[@]}"

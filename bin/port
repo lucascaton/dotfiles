@@ -1,7 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 
-# See details from the process running on a particular port
+# See details from processes running on a particular port
 # Usage: `port <number>`, eg.: `port 5432`
 
-ps -p "$(lsof -i:$1 -t)"
+if [ "$#" -ne 1 ]; then
+  echo "Usage: $(basename "$0") <port>" >&2
+  exit 1
+fi
+
+pids=()
+while IFS= read -r pid; do
+  if [ -n "$pid" ]; then
+    pids+=("$pid")
+  fi
+done < <(lsof -ti:"$1" || true)
+
+if [ "${#pids[@]}" -eq 0 ]; then
+  echo "No process found on port $1" >&2
+  exit 1
+fi
+
+pid_list=$(IFS=,; echo "${pids[*]}")
+ps -p "$pid_list"
